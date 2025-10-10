@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import "../App.css";
-function OrderForm() {
+import { OrderPage } from '../pages/orders';
+export function OrderForm() {
     const [customerPhone, setCustomerPhone] = useState("");
     const [customerName, setCustomerName] = useState("");
     const [product, setProduct] = useState("");
@@ -10,12 +11,11 @@ function OrderForm() {
         e.preventDefault();
         alert(`Commande enregistrée pour ${customerName} -${customerPhone}  ${product} (${quantity})`);
     };
-
     return (
         <div className="order-form">
             <h2>🧾 Nouvelle commande</h2>
 
-            <form onSubmit={handleSubmit}>
+            <form action={OrderForm} onSubmit={handleSubmit} >
                 <div>
                     <label>Nom du client :</label>
                     <input
@@ -62,6 +62,5 @@ function OrderForm() {
     );
 }
 
-export default OrderForm;
 
 

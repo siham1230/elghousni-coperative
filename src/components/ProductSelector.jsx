@@ -2,7 +2,7 @@ import { products } from "../data/products"
 function ProductSelector() {
     return (
         <>
-            <div className="Product-Selctor" style={{ marginLeft: "350px" }}>
+            <div className="product-selctor" >
                 <h2>Products List</h2>
                 <div className="product-holder">
                     {products.map(product => (

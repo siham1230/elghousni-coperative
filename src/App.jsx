@@ -1,21 +1,39 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useState } from "react";
 import './App.css';
-import Commande from "./components/commande"
 import Produit from "./components/produit"
 import Dashbord from "./components/dashbord";
-import Layout from "./components/layout.jsx/layout";
+import Sidebar from "./components/Sidebar";
+import { OrderPage } from "./pages/orders";
+import { ProductsPage } from "./pages/products";
+import { OverviewPage } from "./pages/overview";
+function renderPage(page) {
+
+  if (page === "orders") {
+    return <OrderPage />
+  }
+  else if (page === "products") {
+    return <ProductsPage />
+  }
+
+  return <OverviewPage />
+}
+
 function App() {
+
+  const [activePage, setActivePage] = useState("overview");
+
+
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Dashbord />} />
-          <Route path="/dashbord" element={<Dashbord />} />
-          <Route path="/Commande" element={<Commande />} />
-          <Route path="/Produit" element={<Produit />} />
-        </Route>
-      </Routes>
-    </Router>
+    <> <Sidebar onSwitch={setActivePage}>
+
+      {renderPage(activePage)}
+    </Sidebar>
+
+
+    </>
+
+
+
   );
 }
 export default App;
