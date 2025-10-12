@@ -2,7 +2,7 @@ import React from "react";
 import "./Sidebar.css";
 
 function Sidebar({ onSwitch, children }) {
-    console.log(children, onSwitch)
+    console.log(children, onSwitch);
     return (
         <div className="layout">
             <div className="sidebar">
@@ -15,11 +15,9 @@ function Sidebar({ onSwitch, children }) {
                     <button onClick={() => onSwitch("orders")}>Commande</button>
                     <button onClick={() => onSwitch("products")}>Produit</button>
                 </div>
-
             </div>
-            {children}
+            <div className="main">{children}</div>
         </div>
-
-    )
+    );
 }
 export default Sidebar;

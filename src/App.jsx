@@ -1,39 +1,32 @@
 import React, { useState } from "react";
-import './App.css';
-import Produit from "./components/produit"
-import Dashbord from "./components/dashbord";
+import "./App.css";
 import Sidebar from "./components/Sidebar";
-import { OrderPage } from "./pages/orders";
-import { ProductsPage } from "./pages/products";
+import OrderPage from "./pages/orders";
 import { OverviewPage } from "./pages/overview";
-function renderPage(page) {
-
-  if (page === "orders") {
-    return <OrderPage />
-  }
-  else if (page === "products") {
-    return <ProductsPage />
-  }
-
-  return <OverviewPage />
-}
+import { ProductsPage } from "./pages/products";
 
 function App() {
-
   const [activePage, setActivePage] = useState("overview");
+  const [orders, setOrders] = useState([]);
 
+  const addOrder = (order) => {
+    setOrders([...orders, order]);
+    setActivePage("orders");
+  };
+
+  const renderPage = () => {
+    if (activePage === "orders") return <OrderPage orders={orders} />;
+    if (activePage === "products") return <ProductsPage />;
+    if (activePage === "overview") return <OverviewPage addOrder={addOrder} />;
+    return <OverviewPage addOrder={addOrder} />;
+  };
 
   return (
-    <> <Sidebar onSwitch={setActivePage}>
-
-      {renderPage(activePage)}
-    </Sidebar>
-
-
-    </>
-
-
-
+    <div className="App">
+      <Sidebar onSwitch={setActivePage}>
+        <div className="content">{renderPage()}</div>
+      </Sidebar>
+    </div>
   );
 }
 export default App;

@@ -1,9 +1,8 @@
 import React from 'react'
 import { OrderForm } from '../components/OrderForm'
 
-export const OverviewPage = () => {
+export const OverviewPage = ({ addOrder }) => {
     return (
-        <OrderForm />
+        <OrderForm addOrder={addOrder} />
     )
 }
-
