@@ -1,9 +1,18 @@
 import { useState } from "react";
 import "../App.css";
 import { products } from "../data/products";
+import { useNavigate } from "react-router-dom";
+import { useStoreProduct } from "../store/store";
 
-export function OrderForm({ addOrder }) {
+
+export function OrderForm() {
     const [price, setPrice] = useState("");
+
+
+
+    const navigate = useNavigate();
+    const { addOrder } = useStoreProduct()
+
     const [form, setForm] = useState({
         client: "",
         phone: "",
@@ -41,15 +50,30 @@ export function OrderForm({ addOrder }) {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        console.log(form);
+
+        if (
+            !form.client.trim() ||
+            !form.phone.trim() ||
+            !form.product.trim() ||
+            !form.price ||
+            !form.quantity
+        ) {
+            alert("Veuillez remplir tous les champs avant de continuer !");
+            return;
+        }
+
+
         addOrder(form);
-        setForm({ client: "", phone: "", product: "", price: "", quantity: 1 });
-        setPrice("");
+        navigate("/orders");
+
+        // setForm({ client: "", phone: "", product: "", price: "", quantity: 1 });
+        // setPrice("");
     };
+
     // ${product}
     return (
         <div className="order-form">
-            <h2>🧾 Nouvelle commande</h2>
+            <h2 className="header-2">🧾 Nouvelle commande</h2>
 
             <form action={OrderForm} onSubmit={handleSubmit}>
                 <div>
@@ -105,10 +129,12 @@ export function OrderForm({ addOrder }) {
                         min="1"
                     />
                 </div>
+                <div className="button-holder">
+                    <button type="submit" style={{ marginTop: 10 }} >
+                        Confirmer la commande
+                    </button>
 
-                <button type="submit" style={{ marginTop: 10 }}>
-                    Confirmer la commande
-                </button>
+                </div>
             </form>
         </div>
     );

@@ -1,7 +1,10 @@
 import React from 'react'
 import "../App.css";
+import { useStoreProduct } from '../store/store';
+import { Trash } from 'lucide-react';
 
-export default function OrderPage({ orders }) {
+export default function OrderPage() {
+    const { orders, removeOrders } = useStoreProduct()
     if (orders.length === 0) return <div>Aucune commande</div>;
     const total = orders.reduce(
         (acc, order) => acc + Number(order.price) * Number(order.quantity),
@@ -18,7 +21,7 @@ export default function OrderPage({ orders }) {
                         <th>Produit</th>
                         <th>Prix (unité)</th>
                         <th>Quantité</th>
-                        <th>Total (DH)</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -29,7 +32,9 @@ export default function OrderPage({ orders }) {
                             <td>{order.product}</td>
                             <td>{order.price}</td>
                             <td>{order.quantity}</td>
-                            <td>{Number(order.price) * Number(order.quantity)}</td>
+                            <td onClick={() => removeOrders(order.id)}>
+                                <div className='deleted'><Trash /></div>
+                            </td>
                         </tr>
                     ))}
                 </tbody>

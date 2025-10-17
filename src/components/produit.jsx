@@ -7,6 +7,7 @@ function ProductSelector() {
                 <div className="product-holder">
                     {products.map(product => (
                         <div className="product-card" key={product.id} >
+                            <h3 className="image">{product.image}</h3>
                             <h3 className="product-name">{product.name}</h3>
                             <p className="product-description">{product.description}</p>
                             <p className="product-price"> price :{product.price}</p>

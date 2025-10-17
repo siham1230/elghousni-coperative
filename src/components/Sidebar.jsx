@@ -1,5 +1,6 @@
 import React from "react";
 import "./Sidebar.css";
+import { Link } from "react-router-dom";
 
 function Sidebar({ onSwitch, children }) {
     console.log(children, onSwitch);
@@ -7,13 +8,13 @@ function Sidebar({ onSwitch, children }) {
         <div className="layout">
             <div className="sidebar">
                 <div className="sidebar-header">
-                    <h2>Copérative Elghoussni </h2>
+                    <h2>Coopérative Elghoussni </h2>
                     <p>Systéme de Gestion</p>
                 </div>
                 <div className="sidebar-menu">
-                    <button onClick={() => onSwitch("overview")}>Dashboard</button>
-                    <button onClick={() => onSwitch("orders")}>Commande</button>
-                    <button onClick={() => onSwitch("products")}>Produit</button>
+                    <Link  to='/'  className ="link">Dashboard</Link>
+                    <Link to='/orders' className ="link">Commande</Link>
+                    <Link to='/products' className ="link">Products</Link>
                 </div>
             </div>
             <div className="main">{children}</div>

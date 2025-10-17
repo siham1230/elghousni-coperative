@@ -1,3 +1,4 @@
+
 export const products = [
     {
         id: 1,
@@ -18,7 +19,8 @@ export const products = [
         name: "Olives Beldi naturelles",
         price: 45,
         category: "Olives",
-        description: "Olives Beldi traditionnelles du terroir marocain, conservées naturellement"
+        description: "Olives Beldi traditionnelles du terroir marocain, conservées naturellement",
+
     },
     {
         id: 4,
